@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatHive</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <form id="auth" class="card" hidden>
+    <h1>ChatHive</h1>
+    <input name="username" placeholder="Username" autocomplete="username" required>
+    <input name="password" type="password" placeholder="Password (8+ characters)" minlength="8" required>
+    <button value="login">Log in</button>
+    <button value="register" class="plain">Create account</button>
+    <p id="error" role="alert"></p>
+  </form>
+  <div id="app" hidden>
+    <aside>
+      <header><b id="me"></b> <button id="logout" class="plain">Log out</button></header>
+      <button id="new-group" class="plain">+ New group</button>
+      <h2>Groups</h2><ul id="groups"></ul>
+      <h2>People</h2><ul id="people"></ul>
+    </aside>
+    <main>
+      <h2 id="title">Select a chat</h2>
+      <div id="messages" aria-live="polite"></div>
+      <form id="send">
+        <input id="text" maxlength="2000" placeholder="Type a message" aria-label="Message" autocomplete="off" required>
+        <button>Send</button>
+      </form>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
